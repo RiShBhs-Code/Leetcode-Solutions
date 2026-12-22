@@ -13,7 +13,7 @@ You can return the answer in any order.
  
 
 Original
-Java
+Go
 **Example 1:**
 
 **Input:** `nums = [2,7,11,15], target = 9`
@@ -59,27 +59,26 @@ The sum of `nums[0]` and `nums[1]` is `3 + 3 = 6`, which equals the target. Ther
 
 ## Solution
 
-**Language:** Java  
-**Runtime:** 2 ms (beats 99.36%)  
-**Memory:** 46.7 MB (beats 40.37%)  
-**Submitted:** 2026-12-22T13:42:50.711Z  
+**Language:** Go  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 6.5 MB (beats 48.90%)  
+**Submitted:** 2026-12-22T13:58:29.952Z  
 
-```java
-class Solution {
-    public int[] twoSum(int[] nums, int target) {
+```go
+func twoSum(nums []int, target int) []int {
 
-        HashMap<Integer , Integer > map = new HashMap<>();
+    seen := make(map[int]int)
 
-        for(int i = 0 ; i < nums.length ; i++) {
-
-            if (map.get(target - nums[i]) != null ) return new int[] {i , map.get(target - nums[i])};
-            map.put(nums[i] , i);
-
-            
+    for i := 0 ; i < len(nums) ; i++ {
+        if val , ok := seen[target - nums[i]] ; ok {
+            return []int {val , i }
         }
 
-        return new int[] {};
+        seen[nums[i]] = i 
     }
+
+    return []int {}
+    
 }
 ```
 
