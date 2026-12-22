@@ -9,7 +9,7 @@ Given two strings `s` and `t`, return `true` if `t` is an anagram of `s`, and `f
  
 
 Original
-Java
+Go
 **Example 1:**
 
 **Input:** s = "anagram", t = "nagaram"
@@ -35,33 +35,35 @@ Java
 
 ## Solution
 
-**Language:** Java  
-**Runtime:** 14 ms (beats 30.24%)  
-**Memory:** 46.1 MB (beats 15.66%)  
-**Submitted:** 2026-12-22T14:12:09.992Z  
+**Language:** Go  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 5.4 MB (beats 49.56%)  
+**Submitted:** 2026-12-22T14:31:30.918Z  
 
-```java
-class Solution {
-    public boolean isAnagram(String s, String t) {
-        
-        HashMap<Character , Integer > map = new HashMap<>();
-
-        HashMap<Character , Integer > mt = new HashMap<>();
-
-        for(char c : s.toCharArray()) {
-            map.put(c , map.getOrDefault(c , 0)  + 1  );
-        }
-
-        for(char ch : t.toCharArray()) {
-            mt.put(ch , mt.getOrDefault(ch , 0) + 1);
-        }
-
-        if (mt.equals(map) ) return true;
-
-        return false;
+```go
+func isAnagram(s string, t string) bool {
 
 
+    if len(s) != len(t) {
+        return false
     }
+    
+    freq := make([]int , 26)
+
+    for i := 0 ; i < len(s) ; i++ {
+        freq[s[i] - 'a']++;
+        freq[t[i] - 'a']--;
+    }
+
+    for _ , i := range freq {
+        if i != 0 {
+            return false
+        }
+        
+    }
+
+    return true;
+    
 }
 ```
 
