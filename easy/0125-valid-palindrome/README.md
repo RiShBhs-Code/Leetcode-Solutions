@@ -11,7 +11,7 @@ Given a string `s`, return `true`* if it is a **palindrome**, or *`false`* other
  
 
 Original
-Java
+Go
 **Example 1:**
 
 ```
@@ -49,30 +49,41 @@ Since an empty string reads the same forward and backward, it is a palindrome.
 
 ## Solution
 
-**Language:** Java  
-**Runtime:** 15 ms (beats 24.01%)  
-**Memory:** 45.8 MB (beats 27.27%)  
-**Submitted:** 2026-12-23T18:51:28.924Z  
+**Language:** Go  
+**Runtime:** 1 ms (beats 75.71%)  
+**Memory:** 5.5 MB (beats 44.59%)  
+**Submitted:** 2026-12-23T19:20:50.921Z  
 
-```java
-class Solution {
-    public boolean isPalindrome(String s) {
-        
-        String st = s.toLowerCase().replaceAll("[^a-zA-Z0-9]", "");
+```go
+func isPalindrome(s string) bool {
+    
 
-        if (st.length() == 0) return true;
+    var st strings.Builder
 
-        int l = 0 , r = st.length() -1;
+    st.Grow(len(s))
 
-        while(l <= r) {
-            if(st.charAt(l) != st.charAt(r)) return false;
-            l++;
-            r--;
+    for i := 0 ; i < len(s) ; i++ {
+        ch := s[i] 
+        if ( ch >= 'a' && ch <= 'z' || ch >= 'A' && ch <= 'Z' || ch >= '0' && ch <= '9') {
+            st.WriteByte(ch)
         }
-
-        return true;
-
     }
+
+
+    ms := st.String()
+    ns := strings.ToLower(ms)
+
+    l := 0 
+    r := len(ns) - 1 
+
+    for l <= r {
+        if ns[l] != ns[r] {
+            return false
+        }
+        l++
+        r--
+    }
+    return true
 }
 ```
 
