@@ -55,25 +55,28 @@ Explanation: The sum of -1 and 0 is -1. Therefore index1 = 1, index2 = 2. We ret
 
 ## Solution
 
-**Language:** Java  
-**Runtime:** 2 ms (beats 98.90%)  
-**Memory:** 48 MB (beats 40.65%)  
-**Submitted:** 2026-12-23T19:30:52.116Z  
+**Language:** Go  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 9.2 MB (beats 44.38%)  
+**Submitted:** 2026-12-23T19:36:23.450Z  
 
-```java
-class Solution {
-    public int[] twoSum(int[] numbers, int target) {
-        
-        int l = 0 , r = numbers.length -1 ;
+```go
+func twoSum(numbers []int, target int) []int {
 
-        while(l < r) {
-            if(numbers[l] + numbers[r] == target) return new int[] {l +1 ,r +1};
-            else if(numbers[l] + numbers[r] > target) r--;
-            else l++;
+    l := 0 ;
+    r := len(numbers) -1 
+
+    for l < r {
+        if (numbers[l] + numbers[r] == target) {
+            return  []int {l+1 , r+1}
+        } else if (numbers[l] + numbers[r] > target) {
+            r--;
+        } else {
+            l++;
         }
-
-        return new int[] {};
     }
+
+    return []int {}   
 }
 ```
 
