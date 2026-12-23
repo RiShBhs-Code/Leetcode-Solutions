@@ -6,7 +6,6 @@ class Solution {
         if (st.length() == 0) return true;
 
         int l = 0 , r = st.length() -1;
-        System.out.println(st);
 
         while(l <= r) {
             if(st.charAt(l) != st.charAt(r)) return false;
