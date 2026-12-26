@@ -52,30 +52,35 @@ Return the list of integers denoting the light bulbs that are on in the end, **s
 
 ## Solution
 
-**Language:** Java  
-**Runtime:** 3 ms (beats 98.23%)  
-**Memory:** 46 MB (beats 92.92%)  
-**Submitted:** 2026-12-26T16:58:14.013Z  
+**Language:** Go  
+**Runtime:** 2 ms (beats 75.00%)  
+**Memory:** 6.4 MB (beats 41.67%)  
+**Submitted:** 2026-12-26T17:07:41.652Z  
 
-```java
-class Solution {
-    public List<Integer> toggleLightBulbs(List<Integer> bulbs) {
+```go
+func toggleLightBulbs(bulbs []int) []int {
 
-        int[] arr = new int[101];
+    var arr [101]int
 
-        for(int i = 0 ; i < bulbs.size() ; i++) {
-            if(arr[bulbs.get(i)] == 1) arr[bulbs.get(i)] = 0 ;
-            else arr[bulbs.get(i)] = 1;
+    for i := 0 ; i < len(bulbs) ; i++ {
+        if(arr[bulbs[i]] == 1) {
+            arr[bulbs[i]] = 0 
+        } else {
+            arr[bulbs[i]] = 1  
         }
-
-        List<Integer> ls = new ArrayList<>();
-
-        for(int i = 1 ; i < arr.length ; i++) {
-            if(arr[i] != 0 ) ls.add(i);
-        }
-
-        return ls;
     }
+
+    var ans []int 
+
+    for i := 1 ; i < len(arr) ; i++ {
+        if(arr[i] != 0) {
+            ans = append(ans , i)
+        }
+        
+    }
+
+    return ans
+
 }
 ```
 
