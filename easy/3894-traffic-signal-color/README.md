@@ -17,7 +17,7 @@ Return the current state of the signal. If none of the above conditions are met,
  
 
 Original
-Java
+Go
 **Example 1:**
 
 **Input:** timer = 60
@@ -46,20 +46,21 @@ Since `timer = 5`, it does not satisfy any of the given conditions, the answer i
 
 ## Solution
 
-**Language:** Java  
-**Runtime:** 1 ms (beats 100.00%)  
-**Memory:** 43.4 MB (beats 6.57%)  
-**Submitted:** 2026-12-27T10:05:57.492Z  
+**Language:** Go  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 4.8 MB (beats 18.52%)  
+**Submitted:** 2026-12-27T10:10:34.382Z  
 
-```java
-class Solution {
-    public String trafficSignal(int timer) {
-        if(timer == 0) return "Green";
-        else if(timer == 30) return "Orange";
-        else if(timer > 30 && timer <= 90) return "Red";
-        
-        return "Invalid";
+```go
+func trafficSignal(timer int) string {
+    if timer == 0  {
+        return "Green"
+    } else if timer == 30  {
+       return "Orange"
+    } else if timer > 30 && timer <= 90 {
+        return "Red"
     }
+    return "Invalid"
 }
 ```
 
